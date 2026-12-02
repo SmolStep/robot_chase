@@ -28,9 +28,9 @@ public:
         std::bind(&RobotChase::tf_static_callback, this,
                   std::placeholders::_1));
 
-    // Morty receives the velocity commands
+    // Rick receives the velocity commands
     cmd_pub_ =
-        this->create_publisher<geometry_msgs::msg::Twist>("/morty/cmd_vel", 10);
+        this->create_publisher<geometry_msgs::msg::Twist>("/rick/cmd_vel", 10);
 
     // Controller runs at 20 Hz
     timer_ =
@@ -73,9 +73,9 @@ private:
     geometry_msgs::msg::Twist cmd;
 
     try {
-      // Get Rick's position relative to Morty's base_link
+      // Get Morty's position relative to Rick's base_link
       auto transform = tf_buffer_.lookupTransform(
-          "morty/base_link", "rick/base_link", tf2::TimePointZero);
+          "rick/base_link", "morty/base_link", tf2::TimePointZero);
 
       const double x = transform.transform.translation.x;
       const double y = transform.transform.translation.y;
@@ -88,8 +88,8 @@ private:
       const double kp_distance = 0.5;
       const double kp_yaw = 1.5;
       const double safe_distance = 0.6;
-      const double max_linear_speed = 0.4;
-      const double max_angular_speed = 1.0;
+      const double max_linear_speed = 1.0;
+      const double max_angular_speed = 1.5;
 
       // Turn Morty towards Rick
       cmd.angular.z =
