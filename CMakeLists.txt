@@ -13,6 +13,13 @@ find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_msgs REQUIRED)
 
+add_executable(robot_chase src/robot_chase.cpp)
+ament_target_dependencies(robot_chase rclcpp geometry_msgs std_msgs tf2 tf2_msgs)
+
+install(TARGETS robot_chase
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
